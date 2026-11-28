@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="boot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ruixin Zhan · 詹睿新</title>
+<meta name="description" content="Ruixin Zhan (詹睿新) — Master's candidate in Intelligent Science and Technology, College of Computer Science and Engineering, Northeastern University (China).">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230a58ff'/><text x='33' y='43' text-anchor='middle' font-family='monospace' font-size='27' font-weight='700' fill='%23ffffff'>RZ</text></svg>">
+<style>
+html.boot,html.boot *{transition:none!important}
+:root{--bg:#ffffff;--fg:#0b0d10;--muted:#6b7280;--line:#e3e6ea;--acc:#0a58ff;--band:#f6f7f9;--side:#f7f8fa}
+html[data-theme="dark"]{--bg:#08090b;--fg:#eef0f4;--muted:#8b93a1;--line:#1d2025;--acc:#6f9bff;--band:#0e1013;--side:#0a0c0f}
+html[data-theme="dark"] .seg button.on{color:#05070a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Inter,system-ui,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"Cascadia Mono",Consolas,"Courier New",monospace}
+.app{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:292px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:22px 26px 18px;background:var(--side);border-right:1px solid var(--line)}
+.side{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.side::-webkit-scrollbar{width:5px}
+.side::-webkit-scrollbar-thumb{background:var(--line)}
+.side-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:18px}
+.seg{position:relative;isolation:isolate;display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--bg)}
+.seg .knob{position:absolute;z-index:0;top:1px;bottom:1px;left:0;width:0;border-radius:5px;background:var(--acc);pointer-events:none}
+.seg.ready .knob{transition:left .3s cubic-bezier(.22,.8,.24,1),width .3s cubic-bezier(.22,.8,.24,1),background-color .34s ease}
+.seg button{position:relative;z-index:1;transition:background-color .24s ease,color .24s ease,transform .16s ease}
+.seg button:not(.on):hover{color:var(--fg)}
+.seg button:active{transform:scale(.96)}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.4px;letter-spacing:.03em;padding:6px 9px;cursor:pointer;display:flex;align-items:center;gap:4px;line-height:1;font-family:"Cascadia Mono",Consolas,monospace}
+.seg button svg{width:13px;height:13px;display:block}
+.seg button.on{background:var(--acc);color:#fff}
+.seg.ready button.on{background:transparent}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.ident{display:flex;gap:14px;align-items:flex-start;padding:2px 0 16px;border-bottom:1px solid var(--line)}
+.mark{flex:none;width:80px;height:80px;overflow:hidden;border:1px solid var(--fg);border-left:3px solid var(--acc);background:var(--bg);line-height:1}
+.mark img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.who{min-width:0;padding-top:2px}
+.who h1{margin:0;font-size:23px;line-height:1.12;letter-spacing:-.02em;font-weight:600}
+.who .zh{font-family:"Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:.2em;color:var(--muted);margin:7px 0 0}
+html[lang="zh-CN"] .who .zh{letter-spacing:.08em;font-size:13.4px}
+.who .pr{font-family:"Cascadia Mono",Consolas,monospace;font-size:10px;letter-spacing:.13em;color:var(--muted);margin:8px 0 0;text-transform:uppercase}
+.sbio{font-size:13.8px;line-height:1.6;color:var(--muted);margin:16px 0 0}
+.sbio b{color:var(--fg);font-weight:600}
+.sbgrid{margin-top:6px}
+.srow{padding:12px 0 11px;border-bottom:1px solid var(--line)}
+.srow .k{font-family:"Cascadia Mono",Consolas,monospace;font-size:10px;letter-spacing:.14em;color:var(--acc)}
+.srow .v{font-size:13.8px;line-height:1.42;margin-top:4px}
+.srow .v a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.srow .v a:hover{color:var(--acc);border-bottom-color:var(--acc)}
+.srow .d{font-size:11.4px;line-height:1.45;color:var(--muted);margin-top:2px}
+.sfoot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-family:"Cascadia Mono",Consolas,monospace;font-size:10px;letter-spacing:.07em;line-height:1.75;color:var(--muted)}
+.main{min-width:0;padding-bottom:64px}
+.tabs{position:sticky;top:0;z-index:9;display:flex;gap:44px;background:var(--bg);border-bottom:1px solid var(--line);font-family:"Cascadia Mono",Consolas,monospace;padding:0 46px}
+.tabs a{display:flex;gap:10px;align-items:baseline;padding:18px 0 15px;flex:none;text-decoration:none;color:var(--muted);font-size:11.6px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+.tabs a .i{font-size:10.4px;letter-spacing:.04em;opacity:.75}
+.tabs a:hover{color:var(--fg)}
+.tabs a.on{color:var(--fg);border-bottom-color:var(--acc)}
+.tabs a.on .i{color:var(--acc);opacity:1}
+.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+html{background:var(--bg)}
+html.theme-anim{transition:background-color .34s ease}
+html.theme-anim *{transition:background-color .34s ease,color .34s ease,border-color .34s ease}
+@media (prefers-reduced-motion: reduce){
+html.theme-anim,html.theme-anim *{transition:none!important}
+.seg.ready .knob{transition:none!important}
+.seg button{transition:none!important}
+}
+.pages{padding:0 46px}
+.page{display:none}
+.page.on{display:block}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:22px;padding:46px 0 15px;border-bottom:2px solid var(--fg)}
+.phead h2{margin:0;font-size:clamp(30px,3.4vw,43px);letter-spacing:-.032em;font-weight:600;line-height:1.05}
+.phead .cap{font-family:"Cascadia Mono",Consolas,monospace;font-size:10.8px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.blk{padding:36px 0 12px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--fg);padding-bottom:8px;font-family:"Cascadia Mono",Consolas,monospace;font-size:11px;letter-spacing:.13em}
+.thead span:last-child{color:var(--muted);letter-spacing:.08em;font-size:10.2px}
+.about{padding:20px 0 14px;border-bottom:1px solid var(--line)}
+.about p{margin:0;font-size:16.6px;line-height:1.68;max-width:82ch}
+.about p b{font-weight:600}
+.edu{display:grid;grid-template-columns:82px 1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.edu .k{font-family:"Cascadia Mono",Consolas,monospace;font-size:10.6px;letter-spacing:.12em;color:var(--acc)}
+.edu .t{font-size:16.2px;line-height:1.37}
+.edu .d{font-size:12.6px;color:var(--muted);margin-top:3px;line-height:1.47}
+.edu .yr{font-family:"Cascadia Mono",Consolas,monospace;font-size:11.4px;color:var(--muted);white-space:nowrap;text-align:right}
+.emptybox{margin-top:32px;border:1px solid var(--line);background:var(--band);min-height:280px;display:grid;place-items:center}
+.emptybox span{font-family:"Cascadia Mono",Consolas,monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;text-align:center;padding:0 24px}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.fcell{background:var(--bg);padding:30px 22px 28px}
+.fcell .n{font-family:"Cascadia Mono",Consolas,monospace;font-size:10.4px;letter-spacing:.06em;color:var(--muted)}
+.fcell .t{font-size:17px;margin-top:12px;line-height:1.3;letter-spacing:-.005em}
+.fcell .t b{color:var(--acc);font-weight:600}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:18px 22px 20px}
+  .side-top{padding-bottom:16px}
+  .ident{padding-bottom:14px}
+  .sbgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .sfoot{margin-top:16px;padding-top:14px}
+  .tabs{padding:0 22px;top:0}
+  .pages{padding:0 22px}
+  .phead{padding-top:32px}
+  .focus{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .sbgrid{grid-template-columns:1fr}
+  .who h1{font-size:21px}
+  .mark{width:68px;height:68px}
+  .edu{grid-template-columns:70px 1fr;gap:7px 15px}
+  .edu .yr{grid-column:2;text-align:left;padding-top:2px}
+  .tabs{gap:30px}
+  .tabs a{font-size:10.8px;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="side-top">
+<div class="seg" role="group" aria-label="Language">
+<span class="knob" aria-hidden="true"></span>
+<button type="button" data-lang-btn="en" class="on">EN</button>
+<button type="button" data-lang-btn="zh">中文</button>
+</div>
+<div class="seg" role="group" aria-label="Theme">
+<span class="knob" aria-hidden="true"></span>
+<button type="button" data-theme-btn="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg></button>
+<button type="button" data-theme-btn="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg></button>
+</div>
+</div>
+  <div class="ident">
+    <div class="mark" aria-hidden="true"><img src="assets/avatar.jpg" alt="" width="80" height="80"></div>
+    <div class="who">
+      <h1 data-en="Ruixin Zhan" data-zh="詹睿新">Ruixin Zhan</h1>
+      <p class="zh" data-en="詹睿新" data-zh="Ruixin Zhan">詹睿新</p>
+      <p class="pr" data-en="he / him" data-zh="他">he / him</p>
+    </div>
+  </div>
+  <p class="sbio" data-en="Master's candidate in <b>Intelligent Science and Technology</b>, College of Computer Science and Engineering, Northeastern University (China)." data-zh="<b>东北大学</b>计算机科学与工程学院<b>智能科学与技术</b>专业硕士研究生。">Master's candidate in <b>Intelligent Science and Technology</b>, College of Computer Science and Engineering, Northeastern University (China).</p>
+  <div class="sbgrid">
+    <div class="sblock">
+      <div class="srow"><div class="k" data-en="AFFILIATION" data-zh="所属机构">AFFILIATION</div><div class="v" data-en="Northeastern University (China)" data-zh="东北大学">Northeastern University (China)</div><div class="d" data-en="College of Computer Science and Engineering" data-zh="计算机科学与工程学院">College of Computer Science and Engineering</div></div>
+      <div class="srow"><div class="k" data-en="LOCATION" data-zh="所在地">LOCATION</div><div class="v" data-en="Shenyang, China" data-zh="中国沈阳">Shenyang, China</div></div>
+    </div>
+    <div class="sblock">
+      <div class="srow"><div class="k" data-en="EMAIL" data-zh="邮箱">EMAIL</div><div class="v"><a href="mailto:zhanrx@mails.neu.edu.cn">zhanrx@mails.neu.edu.cn</a></div></div>
+      <div class="srow"><div class="k">GITHUB</div><div class="v"><a href="https://github.com/ZhanRuiXin">@ZhanRuiXin</a></div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span data-en="Last updated: June 2026" data-zh="最后更新：2026 年 6 月">Last updated: June 2026</span></div>
+</aside>
+<main class="main">
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <a role="tab" data-tab="about" href="#about" id="tab-about" aria-controls="page-about" aria-selected="true"><span class="i">01</span><span data-en="About Me" data-zh="关于我">About Me</span></a>
+    <a role="tab" data-tab="work" href="#work" id="tab-work" aria-controls="page-work" aria-selected="false"><span class="i">02</span><span data-en="Selected work" data-zh="成果">Selected work</span></a>
+  </nav>
+  <div class="pages">
+    <section class="page on" data-page="about" id="page-about" role="tabpanel" aria-labelledby="tab-about">
+      <div class="phead"><div><h2 data-en="About Me" data-zh="关于我">About Me</h2></div><div class="cap" data-en="M.S. CANDIDATE" data-zh="硕士研究生在读">M.S. CANDIDATE</div></div>
+      <div class="blk">
+        <div class="thead"><span data-en="SUMMARY" data-zh="简介">SUMMARY</span><span data-en="SHENYANG, CHINA" data-zh="中国沈阳">SHENYANG, CHINA</span></div>
+        <div class="about">
+          <p data-en="I'm <b>Ruixin Zhan</b>, currently pursuing a Master's degree in <b>Intelligent Science and Technology</b> at the <b>College of Computer Science and Engineering</b>, <b>Northeastern University (China)</b>." data-zh="我是<b>詹睿新</b>，目前在<b>东北大学</b>计算机科学与工程学院攻读<b>智能科学与技术</b>专业硕士研究生。">I'm <b>Ruixin Zhan</b>, currently pursuing a Master's degree in <b>Intelligent Science and Technology</b> at the <b>College of Computer Science and Engineering</b>, <b>Northeastern University (China)</b>.</p>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="thead"><span data-en="EDUCATION" data-zh="教育经历">EDUCATION</span><span data-en="3 ENTRIES" data-zh="3 条">3 ENTRIES</span></div>
+        <div class="edu"><div class="k">M.S.</div><div><div class="t" data-en="Intelligent Science and Technology" data-zh="智能科学与技术">Intelligent Science and Technology</div><div class="d" data-en="College of Computer Science and Engineering, Northeastern University (China)" data-zh="东北大学 计算机科学与工程学院">College of Computer Science and Engineering, Northeastern University (China)</div></div><div class="yr" data-en="2026 &ndash; present" data-zh="2026 &ndash; 至今">2026 &ndash; present</div></div>
+        <div class="edu"><div class="k">B.S.</div><div><div class="t" data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</div><div class="d" data-en="College of Information Science and Engineering, Northeastern University (China)" data-zh="东北大学 信息科学与工程学院">College of Information Science and Engineering, Northeastern University (China)</div></div><div class="yr">2024 &ndash; 2026</div></div>
+        <div class="edu"><div class="k">B.S.</div><div><div class="t" data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</div><div class="d" data-en="College of Computer Science and Engineering, Northeastern University (China)" data-zh="东北大学 计算机科学与工程学院">College of Computer Science and Engineering, Northeastern University (China)</div></div><div class="yr">2022 &ndash; 2024</div></div>
+      </div>
+      <div class="blk">
+        <div class="thead"><span data-en="RESEARCH INTERESTS" data-zh="研究方向">RESEARCH INTERESTS</span><span data-en="3 ITEMS" data-zh="3 项">3 ITEMS</span></div>
+        <div class="focus">
+          <div class="fcell"><div class="n">R-01</div><div class="t" data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</div></div>
+          <div class="fcell"><div class="n">R-02</div><div class="t" data-en="Deep Learning" data-zh="深度学习">Deep Learning</div></div>
+          <div class="fcell"><div class="n">R-03</div><div class="t" data-en="Multi-Agent Technology" data-zh="多智能体技术">Multi-Agent Technology</div></div>
+        </div>
+      </div>
+    </section>
+    <section class="page" data-page="work" id="page-work" role="tabpanel" aria-labelledby="tab-work">
+      <div class="phead"><div><h2 data-en="Selected work" data-zh="成果">Selected work</h2></div><div class="cap" data-en="0 ENTRIES" data-zh="0 条">0 ENTRIES</div></div>
+      <div class="emptybox"><span data-en="No public entries yet" data-zh="暂无公开条目">No public entries yet</span></div>
+    </section>
+  </div>
+</main>
+</div>
+<script>
+(function(){
+var root=document.documentElement;
+var q=new URLSearchParams(location.search);
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var lang=q.get('lang')||store.get('rz-lang')||'en';
+var segs=document.querySelectorAll('.seg');
+var themeTimer=null,booted=false;
+var theme=q.get('theme')||store.get('rz-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function applyLang(){
+  root.lang=lang==='zh'?'zh-CN':'en';
+  document.title=lang==='zh'?'詹睿新 · 个人主页':'Ruixin Zhan · Personal Page';
+  var n=document.querySelectorAll('[data-en]');
+  for(var i=0;i<n.length;i++){var v=n[i].dataset[lang==='zh'?'zh':'en'];if(v!=null)n[i].innerHTML=v;}
+  var b=document.querySelectorAll('[data-lang-btn]');
+  for(var j=0;j<b.length;j++){b[j].classList.toggle('on',b[j].dataset.langBtn===lang);b[j].setAttribute('aria-pressed',b[j].dataset.langBtn===lang);}
+  store.set('rz-lang',lang);
+  syncKnobs();
+}
+function syncKnobs(){
+  for(var i=0;i<segs.length;i++){
+    var seg=segs[i],k=seg.querySelector('.knob'),on=seg.querySelector('button.on');
+    if(!k||!on)continue;
+    var sr=seg.getBoundingClientRect(),br=on.getBoundingClientRect();
+    k.style.left=(br.left-sr.left)+'px';
+    k.style.width=br.width+'px';
+  }
+}
+function applyTheme(){
+  var prev=root.dataset.theme;
+  if(booted&&prev&&prev!==theme){
+    root.classList.add('theme-anim');
+    clearTimeout(themeTimer);
+    themeTimer=setTimeout(function(){root.classList.remove('theme-anim')},440);
+  }
+  root.dataset.theme=theme;
+  var t=document.querySelectorAll('[data-theme-btn]');
+  for(var i=0;i<t.length;i++){t[i].classList.toggle('on',t[i].dataset.themeBtn===theme);t[i].setAttribute('aria-pressed',t[i].dataset.themeBtn===theme);}
+  store.set('rz-theme',theme);
+  syncKnobs();
+}
+document.addEventListener('click',function(e){
+  var l=e.target.closest('[data-lang-btn]');
+  if(l){lang=l.dataset.langBtn;applyLang();return;}
+  var t=e.target.closest('[data-theme-btn]');
+  if(t){theme=t.dataset.themeBtn;applyTheme();return;}
+});
+var TABS=['about','work'];
+function normTab(t){if(t==='profile'||t==='research')return 'about';return t;}
+function applyTab(t){
+  t=normTab(t);if(TABS.indexOf(t)<0)t='about';
+  var pg=document.querySelectorAll('[data-page]');for(var i=0;i<pg.length;i++)pg[i].classList.toggle('on',pg[i].dataset.page===t);
+  var tb=document.querySelectorAll('[data-tab]');for(var j=0;j<tb.length;j++){var on=tb[j].dataset.tab===t;tb[j].classList.toggle('on',on);tb[j].setAttribute('aria-selected',on);}
+  if(history.replaceState)history.replaceState(null,'','#'+t);
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-tab]');
+  if(a){e.preventDefault();applyTab(a.dataset.tab);}
+});
+window.addEventListener('hashchange',function(){applyTab(location.hash.replace('#','')||'about');});
+applyLang();applyTheme();applyTab(location.hash.replace('#','')||'about');
+syncKnobs();
+booted=true;
+window.addEventListener('resize',function(){syncKnobs();});
+requestAnimationFrame(function(){
+  requestAnimationFrame(function(){
+    for(var z=0;z<segs.length;z++)segs[z].classList.add('ready');
+    root.classList.remove('boot');
+  });
+});
+})();
+</script>
+</body>
+</html>
