@@ -73,15 +73,11 @@ html.theme-anim,html.theme-anim *{transition:none!important}
 .seg.ready .knob{transition:none!important}
 .seg button{transition:none!important}
 }
-.pages{padding:0 46px}
+.pages{padding:10px 46px 0}
 .page{display:none}
 .page.on{display:block}
-.phead{display:flex;justify-content:space-between;align-items:baseline;gap:22px;padding:46px 0 15px;border-bottom:2px solid var(--fg)}
-.phead h2{margin:0;font-size:clamp(30px,3.4vw,43px);letter-spacing:-.032em;font-weight:600;line-height:1.05}
-.phead .cap{font-family:"JetBrains Mono","Cascadia Mono",Consolas,"Noto Sans SC",monospace;font-size:10.8px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
 .blk{padding:36px 0 12px}
-.thead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--fg);padding-bottom:8px;font-family:"JetBrains Mono","Cascadia Mono",Consolas,"Noto Sans SC",monospace;font-size:11px;letter-spacing:.13em}
-.thead span:last-child{color:var(--muted);letter-spacing:.08em;font-size:10.2px}
+.thead{border-bottom:1px solid var(--fg);padding-bottom:10px;font-family:"JetBrains Mono","Cascadia Mono",Consolas,"Noto Sans SC",monospace;font-size:14.8px;font-weight:600;line-height:1.2;letter-spacing:.11em}
 .about{padding:20px 0 14px;border-bottom:1px solid var(--line)}
 .about p{margin:0;font-size:16.6px;line-height:1.68;max-width:82ch}
 .about p b{font-weight:600}
@@ -105,8 +101,7 @@ html.theme-anim,html.theme-anim *{transition:none!important}
   .sbgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
   .sfoot{margin-top:16px;padding-top:14px}
   .tabs{padding:0 22px;top:0}
-  .pages{padding:0 22px}
-  .phead{padding-top:32px}
+  .pages{padding:10px 22px 0}
   .focus{grid-template-columns:1fr}
 }
 @media(max-width:520px){
@@ -163,21 +158,20 @@ html.theme-anim,html.theme-anim *{transition:none!important}
   </nav>
   <div class="pages">
     <section class="page on" data-page="about" id="page-about" role="tabpanel" aria-labelledby="tab-about">
-      <div class="phead"><div><h2 data-en="About Me" data-zh="关于我">About Me</h2></div><div class="cap" data-en="M.S. CANDIDATE" data-zh="硕士研究生在读">M.S. CANDIDATE</div></div>
       <div class="blk">
-        <div class="thead"><span data-en="SUMMARY" data-zh="简介">SUMMARY</span><span data-en="SHENYANG, CHINA" data-zh="中国沈阳">SHENYANG, CHINA</span></div>
+        <div class="thead"><span data-en="SUMMARY" data-zh="简介">SUMMARY</span></div>
         <div class="about">
           <p data-en="I'm <b>Ruixin Zhan</b>, currently pursuing a Master's degree in <b>Intelligent Science and Technology</b> at the <b>College of Computer Science and Engineering</b>, <b>Northeastern University (China)</b>." data-zh="我是<b>詹睿新</b>，目前在<b>东北大学</b>计算机科学与工程学院攻读<b>智能科学与技术</b>专业硕士研究生。">I'm <b>Ruixin Zhan</b>, currently pursuing a Master's degree in <b>Intelligent Science and Technology</b> at the <b>College of Computer Science and Engineering</b>, <b>Northeastern University (China)</b>.</p>
         </div>
       </div>
       <div class="blk">
-        <div class="thead"><span data-en="EDUCATION" data-zh="教育经历">EDUCATION</span><span data-en="3 ENTRIES" data-zh="3 条">3 ENTRIES</span></div>
+        <div class="thead"><span data-en="EDUCATION" data-zh="教育经历">EDUCATION</span></div>
         <div class="edu"><div class="k">M.S.</div><div><div class="t" data-en="Intelligent Science and Technology" data-zh="智能科学与技术">Intelligent Science and Technology</div><div class="d" data-en="College of Computer Science and Engineering, Northeastern University (China)" data-zh="东北大学 计算机科学与工程学院">College of Computer Science and Engineering, Northeastern University (China)</div></div><div class="yr" data-en="2026 &ndash; present" data-zh="2026 &ndash; 至今">2026 &ndash; present</div></div>
         <div class="edu"><div class="k">B.S.</div><div><div class="t" data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</div><div class="d" data-en="College of Information Science and Engineering, Northeastern University (China)" data-zh="东北大学 信息科学与工程学院">College of Information Science and Engineering, Northeastern University (China)</div></div><div class="yr">2024 &ndash; 2026</div></div>
         <div class="edu"><div class="k">B.S.</div><div><div class="t" data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</div><div class="d" data-en="College of Computer Science and Engineering, Northeastern University (China)" data-zh="东北大学 计算机科学与工程学院">College of Computer Science and Engineering, Northeastern University (China)</div></div><div class="yr">2022 &ndash; 2024</div></div>
       </div>
       <div class="blk">
-        <div class="thead"><span data-en="RESEARCH INTERESTS" data-zh="研究方向">RESEARCH INTERESTS</span><span data-en="3 ITEMS" data-zh="3 项">3 ITEMS</span></div>
+        <div class="thead"><span data-en="RESEARCH INTERESTS" data-zh="研究方向">RESEARCH INTERESTS</span></div>
         <div class="focus">
           <div class="fcell"><div class="n">R-01</div><div class="t" data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</div></div>
           <div class="fcell"><div class="n">R-02</div><div class="t" data-en="Deep Learning" data-zh="深度学习">Deep Learning</div></div>
@@ -186,7 +180,6 @@ html.theme-anim,html.theme-anim *{transition:none!important}
       </div>
     </section>
     <section class="page" data-page="work" id="page-work" role="tabpanel" aria-labelledby="tab-work">
-      <div class="phead"><div><h2 data-en="Selected work" data-zh="成果">Selected work</h2></div><div class="cap" data-en="0 ENTRIES" data-zh="0 条">0 ENTRIES</div></div>
       <div class="emptybox"><span data-en="No public entries yet" data-zh="暂无公开条目">No public entries yet</span></div>
     </section>
   </div>
