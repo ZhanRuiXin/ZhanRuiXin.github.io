@@ -91,10 +91,9 @@ html.theme-anim,html.theme-anim *{transition:none!important}
 .emptybox{margin-top:32px;border:1px solid var(--line);background:var(--band);min-height:280px;display:grid;place-items:center}
 .emptybox span{font-family:"JetBrains Mono","Cascadia Mono",Consolas,"Noto Sans SC",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;text-align:center;padding:0 24px}
 .focus{border-top:1px solid var(--line);margin-top:32px}
-.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);transition:background-color .18s ease,color .18s ease,border-color .18s ease}
-.frow .t{font-size:17px;line-height:1.32;letter-spacing:-.005em}
-.frow .t b{color:var(--acc);font-weight:600}
-.frow .tag{font-family:"JetBrains Mono","Cascadia Mono",Consolas,"Noto Sans SC",monospace;font-size:10.6px;letter-spacing:.1em;color:var(--muted);white-space:nowrap;text-align:right}
+.frow{padding:18px 0;border-bottom:1px solid var(--line);transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.frow .t{font-size:16.2px;line-height:1.37;letter-spacing:-.005em}
+.frow .d{font-size:12.6px;line-height:1.47;color:var(--muted);margin-top:5px}
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
   .side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:18px 22px 20px}
@@ -104,9 +103,6 @@ html.theme-anim,html.theme-anim *{transition:none!important}
   .sfoot{margin-top:16px;padding-top:14px}
   .tabs{padding:0 22px;top:0}
   .pages{padding:10px 22px 0}
-  .frow{grid-template-columns:minmax(0,1fr) auto}
-  .frow .tag{font-size:9.8px}
-  .frow .t{font-size:16px}
 }
 @media(max-width:520px){
   .sbgrid{grid-template-columns:1fr}
@@ -177,9 +173,9 @@ html.theme-anim,html.theme-anim *{transition:none!important}
       <div class="blk">
         <div class="thead"><span data-en="RESEARCH INTERESTS" data-zh="研究方向">RESEARCH INTERESTS</span></div>
         <div class="focus">
-          <div class="frow"><div class="t" data-en="<b>Artificial Intelligence</b>" data-zh="<b>人工智能</b>"><b>Artificial Intelligence</b></div><div class="tag" data-en="GENERAL" data-zh="总体方向">GENERAL</div></div>
-          <div class="frow"><div class="t" data-en="Deep Learning" data-zh="深度学习">Deep Learning</div><div class="tag" data-en="METHOD" data-zh="方法">METHOD</div></div>
-          <div class="frow"><div class="t" data-en="Multi-Agent Technology" data-zh="多智能体技术">Multi-Agent Technology</div><div class="tag" data-en="SYSTEMS" data-zh="系统">SYSTEMS</div></div>
+          <div class="frow"><div class="t" data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</div><div class="d" data-en="The overarching direction" data-zh="总体方向：人工智能的模型、方法与学习理论">The overarching direction</div></div>
+          <div class="frow"><div class="t" data-en="Deep Learning" data-zh="深度学习">Deep Learning</div><div class="d" data-en="Core methodology" data-zh="核心方法：表征学习、序列建模与表示泛化">Core methodology</div></div>
+          <div class="frow"><div class="t" data-en="Multi-Agent Technology" data-zh="多智能体技术">Multi-Agent Technology</div><div class="d" data-en="Systems and coordination" data-zh="系统与协同：多智能体的协作、通信与规约">Systems and coordination</div></div>
         </div>
       </div>
     </section>
